@@ -131,6 +131,7 @@
   };
 
   my.gui.enable = true;
+  my.music.enable = false;
 
   hardware.bluetooth = {
     enable = true;
