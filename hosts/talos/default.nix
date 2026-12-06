@@ -32,6 +32,8 @@
     enable = true;
     editor = false;
     consoleMode = "auto";
+    # fall back to the previous generation if a new one fails to boot
+    bootCounting.enable = true;
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
