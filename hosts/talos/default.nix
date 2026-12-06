@@ -180,6 +180,7 @@
     pkgs.xwayland-satellite
     # FIXME: is this needed?
     pkgs.darkman
+    pkgs.brightnessctl
 
     pkgs.noctalia-shell
     pkgs.noctalia-greeter
