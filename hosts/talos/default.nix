@@ -61,6 +61,8 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   programs = {
+    # opt-in since 26.11, needed for `restic mount` and friends
+    fuse.enable = true;
     # TODO: clean out light from the codebase, it was deprecated. brightnessctl is the way
     # light.enable = true;
   };
@@ -160,6 +162,7 @@
   services.desktopManager.plasma6.enable = true;
   services.desktopManager.cosmic.enable = true;
   services.power-profiles-daemon.enable = true;
+  services.displayManager.defaultSession = "niri";
 
   services.displayManager.noctalia-greeter = {
     enable = true;
@@ -182,7 +185,6 @@
     pkgs.darkman
     pkgs.brightnessctl
 
-    pkgs.noctalia-shell
     pkgs.noctalia-greeter
     pkgs.noctalia
   ];
