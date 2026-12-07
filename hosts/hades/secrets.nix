@@ -29,10 +29,6 @@
 
         "miniflux/admin-credentials" = {};
 
-        "nextcloud/admin-pass" = {
-          owner = "nextcloud";
-        };
-
         "ovh/credentials" = {};
 
         "paperless/admin-password" = {};
