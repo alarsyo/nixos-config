@@ -51,7 +51,7 @@ in {
 
       hostName = "cloud.${domain}";
       https = true;
-      package = pkgs.nextcloud34;
+      package = pkgs.nextcloud35;
 
       maxUploadSize = "1G";
 
