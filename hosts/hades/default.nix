@@ -215,30 +215,33 @@ in {
     # };
 
     # Forgejo Actions runner for the local Forgejo instance (git.alarsyo.net).
-    gitea-actions-runner = {
-      package = pkgs.forgejo-runner;
-      instances.hades = {
-        enable = true;
-        name = "hades";
-        url = "https://git.${config.networking.domain}";
-        tokenFile = config.age.secrets."forgejo-runner/hades-token".path;
-        labels = [
+    forgejo-runner.instances.hades = {
+      enable = true;
+      settings = {
+        server.connections.default = {
+          url = "https://git.${config.networking.domain}";
+          # from /var/lib/gitea-runner/hades/.runner, not a secret
+          uuid = "2e589f4c-ed5c-421c-a31b-867be9d54153";
+        };
+        runner.labels = [
           "docker:docker://node:20-bookworm"
           "native:host"
         ];
-        # available to native:host jobs
-        hostPackages = with pkgs; [
-          bash
-          coreutils
-          curl
-          gawk
-          gitMinimal
-          gnused
-          nodejs
-          wget
-          lix
-        ];
       };
+      # runner token (from the same .runner file), without any TOKEN= prefix
+      secrets.server.connections.default.token_url = config.age.secrets."forgejo-runner/hades-token".path;
+      # available to native:host jobs
+      hostPackages = with pkgs; [
+        bash
+        coreutils
+        curl
+        gawk
+        gitMinimal
+        gnused
+        nodejs
+        wget
+        lix
+      ];
     };
   };
 
