@@ -29,6 +29,8 @@
 
         "miniflux/admin-credentials" = {};
 
+        "msmtp/hades-password" = {};
+
         "ovh/credentials" = {};
 
         "paperless/admin-password" = {};

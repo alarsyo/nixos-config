@@ -24,7 +24,14 @@ in {
     devices = ["/dev/sda" "/dev/sdb"];
   };
 
-  boot.swraid.enable = true;
+  boot.swraid = {
+    enable = true;
+    # mdmonitor refuses to run without somewhere to send alerts
+    mdadmConf = ''
+      MAILADDR antoine@alarsyo.net
+      MAILFROM hades@alarsyo.net
+    '';
+  };
 
   boot.tmp.useTmpfs = true;
 
@@ -109,6 +116,12 @@ in {
       enable = true;
       adminCredentialsFile = config.age.secrets."miniflux/admin-credentials".path;
       privatePort = 8080;
+    };
+
+    msmtp = {
+      enable = true;
+      user = "hades@alarsyo.net";
+      passwordFile = config.age.secrets."msmtp/hades-password".path;
     };
 
     navidrome = {

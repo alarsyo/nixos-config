@@ -29,6 +29,8 @@ in {
 
   "miniflux/admin-credentials.age".publicKeys = [alarsyo hades];
 
+  "msmtp/hades-password.age".publicKeys = [alarsyo hades];
+
   "ovh/credentials.age".publicKeys = [alarsyo hades];
 
   "paperless/admin-password.age".publicKeys = [alarsyo hades];
